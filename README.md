@@ -64,7 +64,7 @@ Group project from the 1st semester, built for two courses:
 - **Algorithms and Programming Logic**, with Prof. Lobianco.
 - **Integrative Project** (*Projeto Integrador*), with Prof. Ana.
 
-**Team:** Andrew, Luiza, Isabeli, Fabricio and Kaique.
+**Team:** Andrew, Luisa, Isabeli, Fabricio and Kaique.
 
 It practices CRUD operations, file handling, loops, methods, data validation, object orientation, exception handling and regular expressions. Passwords are stored as plain text for learning purposes, so do not use real data.
 

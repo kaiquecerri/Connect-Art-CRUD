@@ -1,165 +1,73 @@
-# ConnectArt CRUD
+# 🎨 ConnectArt CRUD
 
-Sistema CRUD desktop desenvolvido em Java utilizando `JOptionPane` para interface gráfica e armazenamento de dados em arquivo CSV.
+A desktop CRUD in Java for the user accounts of **ConnectArt**, an imaginary platform that connects students and teachers of artistic subjects. The interface is made of `JOptionPane` dialog boxes and the data lives in a CSV file.
 
-## 📌 Sobre o projeto
+![ConnectArt dialogs](docs/screenshots/dialogs.png)
 
-O ConnectArt CRUD simula um sistema simples de cadastro de usuários para uma plataforma de aprendizado artístico.
-
-O sistema permite:
-
-* Criar contas
-* Visualizar registros
-* Editar usuários
-* Apagar registros
-* Gerar massa de dados automaticamente
-* Validar emails e entradas do usuário
-
-Os dados são armazenados no arquivo `accounts.csv`.
+> The interface is in Portuguese, the original language of the project.
 
 ---
 
-## 🛠️ Tecnologias utilizadas
+## ✨ Features
 
-* Java
-* Swing (`JOptionPane`)
-* FileWriter / FileReader
-* BufferedReader
-* Regex para validação de email
-* CSV para persistência de dados
+- **Register** an account as a student (*Aluno*) or teacher (*Professor*), with name, email, password and subject.
+- **View** one account by email, or all of them by typing `todos`.
+- **Edit** name, email, password and subject.
+- **Delete** an account by email.
+- **Validation:** minimum lengths, email format (regex) and duplicated emails.
+- **Test data generator:** creates 100 random accounts in one command.
 
----
+## 🛠️ Tech stack
 
-## 📂 Estrutura do projeto
+Java · Swing (`JOptionPane`) · file I/O (`FileReader`, `BufferedReader`, `FileWriter`) · regular expressions · CSV storage.
+
+## 🚀 Running it
+
+**Requirement:** JDK 17 or newer.
 
 ```bash
-Connect-Art-CRUD/
-│
-├── Main.java
-├── InputValidator.java
-├── CsvRandomGenerator.java
-├── accounts.csv
-└── README.md
-```
-
----
-
-## ⚙️ Funcionalidades
-
-### ✅ Cadastro
-
-Permite cadastrar:
-
-* Nome completo
-* Email
-* Senha
-* Tipo de conta:
-
-  * Aluno
-  * Professor
-* Matéria de interesse
-
-O sistema valida:
-
-* Emails duplicados
-* Formato do email
-* Campos mínimos
-
----
-
-### ✅ Visualização
-
-Permite:
-
-* Buscar usuário por email
-* Exibir todos os registros usando a palavra:
-
-```txt
-todos
-```
-
----
-
-### ✅ Atualização
-
-Permite editar:
-
-* Nome
-* Email
-* Senha
-* Matéria
-
----
-
-### ✅ Exclusão
-
-Permite apagar registros através do email do usuário.
-
----
-
-### ✅ Gerador de dados
-
-O arquivo `CsvRandomGenerator.java` gera automaticamente:
-
-* 100 usuários aleatórios
-* Emails
-* Senhas
-* Tipos de conta
-* Matérias
-
-Ideal para testes.
-
----
-
-## ▶️ Como executar
-
-### 1. Clone o repositório
-
-```bash
-git clone <url-do-repositorio>
-```
-
-### 2. Compile os arquivos
-
-```bash
+git clone https://github.com/kaiquecerri/Connect-Art-CRUD
+cd Connect-Art-CRUD
 javac *.java
 ```
 
-### 3. Execute o sistema
-
-```bash
-java Main
-```
-
----
-
-## 🧪 Gerar dados automáticos
-
-Para gerar registros automaticamente:
+The accounts are stored in `accounts.csv`, which is not versioned. To start with sample data, generate it first (this overwrites any existing `accounts.csv`):
 
 ```bash
 java CsvRandomGenerator
 ```
 
----
+Then start the app:
 
-## 📸 Interface
+```bash
+java Main
+```
 
-O sistema utiliza caixas de diálogo do `JOptionPane` para interação com o usuário.
+Run the commands from the project folder, because the CSV is read from the current directory. A graphical desktop is required for the dialogs.
 
----
+## 📁 Structure
 
-## 📚 Conceitos praticados
+```text
+Connect-Art-CRUD/
+├── Main.java               # menu and the CRUD operations
+├── InputValidator.java     # input and email validation
+├── CsvRandomGenerator.java # generates 100 random accounts
+└── README.md
+```
 
-Este projeto utiliza conceitos importantes de programação:
+The `accounts.csv` file has one account per line: `name,email,password,type,subject`.
 
-* CRUD
-* Manipulação de arquivos
-* Estruturas de repetição
-* Métodos
-* Validação de dados
-* Orientação a objetos
-* Tratamento de exceções
-* Expressões regulares
+## 🎓 Academic project
 
----
+Group project from the 1st semester, built for two courses:
+
+- **Algorithms and Programming Logic**, with Prof. Lobianco.
+- **Integrative Project** (*Projeto Integrador*), with Prof. Ana.
+
+**Team:** Andrew, Luiza, Isabeli, Fabricio and Kaique.
+
+It practices CRUD operations, file handling, loops, methods, data validation, object orientation, exception handling and regular expressions. Passwords are stored as plain text for learning purposes, so do not use real data.
+
+## 👤 Author
+
+**Kaique Cerri**: [GitHub](https://github.com/kaiquecerri) · [Portfolio](https://kaiquecerri.github.io/portfolio/)

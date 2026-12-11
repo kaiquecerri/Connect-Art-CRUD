@@ -1,5 +1,6 @@
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.Normalizer;
 import java.util.Random;
 import javax.swing.JOptionPane;
 
@@ -43,6 +44,11 @@ public class CsvRandomGenerator {
         "Escultura em Madeira", "Literatura Infantojuvenil"
     };
 
+    // Emails must match the validator's regex, which does not accept accented letters
+    private static String removeAccents(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+    }
+
     public static void popularArquivoCsv() {
         Random randon = new Random();
         try (FileWriter writer = new FileWriter(filePath)) {
@@ -51,7 +57,7 @@ public class CsvRandomGenerator {
                 String lastname = lastnames[randon.nextInt(lastnames.length)];
                 String emailDomain = emailDomains[randon.nextInt(emailDomains.length)];
                 String subject = subjects[randon.nextInt(subjects.length)];
-                String email = name.toLowerCase() + "." + lastname.toLowerCase() + "@" + emailDomain;
+                String email = removeAccents(name.toLowerCase() + "." + lastname.toLowerCase()) + "@" + emailDomain;
                 String password = "password" + (i + 1);
                 String type = randon.nextBoolean() ? "Professor" : "Aluno"; 
                 String line = String.join(",", name + " " + lastname, email, password, type, subject) + "\n";

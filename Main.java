@@ -199,13 +199,13 @@ public class Main {
                 String newPassword = InputValidator.inputValidation(
                     "Digite sua nova senha:",
                     "A senha precisa ter ao menos 8 caracteres",
-                    3,
+                    8,
                     data[2]
                 );
 
                 String newSubjects = "";
 
-                if(data[3] == "Professor") {
+                if(data[3].equals("Professor")) {
                     newSubjects = InputValidator.inputValidation(
                         "Digite a matéria que você dará aula:",
                         "A materia precisa ter ao menos 3 caracteres",
